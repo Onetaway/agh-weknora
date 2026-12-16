@@ -1,0 +1,46 @@
+{
+  "name": "@wxg-prc-cpg/agh-weknora",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "WeKnora knowledge retrieval tools for Agnes Harness: semantic search, document reading and RAG/agent answers over your own knowledge bases.",
+  "license": "MIT",
+  "author": "WeKnora",
+  "homepage": "https://github.com/Tencent/WeKnora",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tencent/WeKnora.git"
+  },
+  "keywords": [
+    "weknora",
+    "rag",
+    "retrieval",
+    "knowledge-base",
+    "agnes"
+  ],
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools"
+        ]
+      }
+    ],
+    "provides": [
+      "tool"
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
