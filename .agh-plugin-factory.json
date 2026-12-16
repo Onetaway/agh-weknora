@@ -1,0 +1,10 @@
+{
+  "managedBy": "agh-plugin-factory",
+  "packageName": "@wxg-prc-cpg/agh-weknora",
+  "version": "0.1.0",
+  "canonicalId": "npm:@wxg-prc-cpg/dsh-weknora@0.1.0",
+  "originRepo": "Tencent/WeKnora",
+  "sourceDigest": "sha256:4a08fde2bdd33491280dd4f2b195144e7ba8ea21f78e192bc5ebf24a51c3f475",
+  "candidateDigest": "sha256:ef59566ab6830012740cbe7dae4ae84508b427110f8ffa7bd53225b0d07a01da",
+  "updatedAt": "2026-12-16T09:22:56.238Z"
+}
