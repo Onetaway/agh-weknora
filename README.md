@@ -29,12 +29,15 @@ Point the plugin at your deployment through the plugin config row:
 }
 ```
 
-- `baseUrl` — WeKnora API root, with or without the `/api/v1` suffix. Defaults to
-  `http://localhost:8080/api/v1`.
-- `apiKey` — sent as `X-API-Key`; needs `retrieve` (and `chat` for `ask`).
-- `tenantId` — sent as `X-Tenant-ID` for platform-scoped keys.
+- `baseUrl` — WeKnora API root, with or without the `/api/v1` suffix. Falls back to
+  `WEKNORA_BASE_URL`, then `http://localhost:8080/api/v1`.
+- `apiKey` — sent as `X-API-Key`; needs `retrieve` (and `chat` for `ask`). Falls back to
+  `WEKNORA_API_KEY`.
+- `tenantId` — sent as `X-Tenant-ID` for platform-scoped keys. Falls back to
+  `WEKNORA_TENANT_ID`.
 - `knowledgeBaseIds` — default scope when a call names none.
-- `agentId` — custom agent id; makes `ask` use the ReAct pipeline instead of RAG.
+- `agentId` — custom agent id; makes `ask` use the ReAct pipeline instead of RAG. Falls
+  back to `WEKNORA_AGENT_ID`.
 - `resourceUrls` — `public` (default) asks for directly loadable file URLs in answers and
   citations; `handle` keeps internal references.
 - `toolPrefix` — renames the tools, e.g. to mount two deployments side by side.

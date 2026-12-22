@@ -1,14 +1,14 @@
 {
   "name": "@wxg-prc-cpg/agh-weknora",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "WeKnora knowledge retrieval tools for Agnes Harness: semantic search, document reading and RAG/agent answers over your own knowledge bases.",
   "license": "MIT",
   "author": "WeKnora",
-  "homepage": "https://github.com/Tencent/WeKnora",
+  "homepage": "https://github.com/Onetaway/agh-weknora",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Tencent/WeKnora.git"
+    "url": "git+https://github.com/Onetaway/agh-weknora.git"
   },
   "keywords": [
     "weknora",
@@ -21,19 +21,148 @@
   "files": [
     "index.mjs",
     "lib",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "agh": ">=0.1.0 <0.2.0"
   },
   "agnes": {
+    "metadata": {
+      "displayName": "WeKnora Knowledge Base",
+      "summary": "Hybrid semantic retrieval, full document reading, and RAG/agent answers over your WeKnora knowledge bases.",
+      "description": "Connect Agnes Harness to your own WeKnora deployment for verbatim passage search, ordered document reading, and server-side RAG or ReAct answers with citations.",
+      "locales": {
+        "zh-CN": {
+          "displayName": "WeKnora 知识库检索",
+          "summary": "接入自有 WeKnora 知识库，提供混合语义检索、文档全文读取与带引用的 RAG/Agent 问答。",
+          "description": "将 Agnes Harness 连接到你的 WeKnora 部署，提供原文片段检索、按序文档读取以及服务端 RAG/ReAct 引用问答。"
+        }
+      }
+    },
     "plugins": [
       {
         "export": "main",
         "apiRange": "^5.0.0",
         "inject": [
           "tools"
-        ]
+        ],
+        "configReload": "next-session",
+        "configSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "baseUrl": {
+              "type": "string",
+              "title": "WeKnora Base URL",
+              "description": "WeKnora API root (with or without /api/v1). Falls back to WEKNORA_BASE_URL or http://localhost:8080/api/v1."
+            },
+            "apiKey": {
+              "type": "string",
+              "title": "API Key",
+              "description": "Sent as X-API-Key. Leave empty to read WEKNORA_API_KEY from the environment."
+            },
+            "tenantId": {
+              "type": "string",
+              "title": "Tenant ID",
+              "description": "Optional X-Tenant-ID for platform-scoped keys. Falls back to WEKNORA_TENANT_ID."
+            },
+            "knowledgeBaseIds": {
+              "type": "array",
+              "title": "Default Knowledge Base IDs",
+              "description": "Restrict retrieval to these knowledge base IDs when a tool call omits them.",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "agentId": {
+              "type": "string",
+              "title": "Default Agent ID",
+              "description": "Optional custom agent ID for server-side ReAct answers. Falls back to WEKNORA_AGENT_ID."
+            },
+            "maxResults": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 8,
+              "title": "Max Results",
+              "description": "Maximum passages returned per search."
+            },
+            "maxChunkChars": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1200,
+              "title": "Max Chunk Chars",
+              "description": "Character cap per returned passage."
+            },
+            "requestTimeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 30000,
+              "title": "Request Timeout (ms)",
+              "description": "HTTP timeout in milliseconds for search and document reads."
+            },
+            "chatTimeoutMs": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 300000,
+              "title": "Chat Timeout (ms)",
+              "description": "SSE stream timeout in milliseconds for weknora_ask."
+            },
+            "resourceUrls": {
+              "type": "string",
+              "enum": [
+                "public",
+                "handle"
+              ],
+              "default": "public",
+              "title": "Resource URLs",
+              "description": "Use public for directly loadable links or handle for internal references."
+            },
+            "toolPrefix": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$",
+              "default": "weknora",
+              "title": "Tool Prefix",
+              "description": "Prefix for registered tool names."
+            },
+            "tools": {
+              "type": "object",
+              "additionalProperties": false,
+              "title": "Enabled Tools",
+              "properties": {
+                "listKnowledgeBases": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "search": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "readDocument": {
+                  "type": "boolean",
+                  "default": true
+                },
+                "ask": {
+                  "type": "boolean",
+                  "default": true
+                }
+              }
+            }
+          }
+        },
+        "metadata": {
+          "displayName": "WeKnora Knowledge Base",
+          "summary": "Hybrid semantic retrieval, full document reading, and RAG/agent answers over your WeKnora knowledge bases.",
+          "description": "Connect Agnes Harness to your own WeKnora deployment for verbatim passage search, ordered document reading, and server-side RAG or ReAct answers with citations.",
+          "locales": {
+            "zh-CN": {
+              "displayName": "WeKnora 知识库检索",
+              "summary": "接入自有 WeKnora 知识库，提供混合语义检索、文档全文读取与带引用的 RAG/Agent 问答。",
+              "description": "将 Agnes Harness 连接到你的 WeKnora 部署，提供原文片段检索、按序文档读取以及服务端 RAG/ReAct 引用问答。"
+            }
+          }
+        }
       }
     ],
     "provides": [
